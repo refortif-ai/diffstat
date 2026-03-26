@@ -1,17 +1,26 @@
 # diff-qwen
 
-Side-by-side safetensor model comparison webapp. Compare any two safetensor models layer-by-layer with interactive visualizations.
+A lightweight tool for layer-by-layer comparison of two safetensor models. Compare any two safetensor model directories side-by-side with interactive visualizations in the browser.
 
-## Install
+Note: Large models may take a moment to load individual layers for analysis — only one tensor is loaded into memory at a time to keep RAM usage low.
+
+## Quick Start
+
+### 1. Download the models
+
+```bash
+pip install huggingface_hub
+
+# Download both models into models/ directory
+huggingface-cli download Qwen/Qwen3-4B --local-dir models/Qwen3-4B
+huggingface-cli download refortifai/Qwen3-4B-obfuscated --local-dir models/Qwen3-4B-obfuscated
+```
+
+### 2. Install and run
 
 ```bash
 pip install -e .
-```
-
-## Usage
-
-```bash
-python -m diff_qwen /path/to/model_a /path/to/model_b
+python -m diff_qwen models/Qwen3-4B models/Qwen3-4B-obfuscated
 ```
 
 Then open `http://localhost:8787` in your browser.
@@ -58,3 +67,13 @@ Then open `http://localhost:8787` in your browser.
 - safetensors >= 0.4
 - FastAPI >= 0.100
 - uvicorn >= 0.20
+
+## Screenshot
+
+Compare view for `model.layers.0.mlp.gate_proj.weight` — showing overlaid distributions, Q-Q plot, difference histogram, abs difference heatmap, and per-row cosine similarity between the original and obfuscated Qwen3-4B models:
+
+![Compare View](docs/compare_view.png)
+
+## License
+
+RefortifAI 2026. Free to use, modify, and distribute — this is an open source tool built for the RefortifAI challenge.
