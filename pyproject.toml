@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "diff-qwen"
+version = "0.1.0"
+description = "Side-by-side safetensor model comparison webapp"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.100",
+    "uvicorn>=0.20",
+    "safetensors>=0.4",
+    "torch>=2.0",
+]
+
+[project.scripts]
+diff-qwen = "diff_qwen.__main__:main"
